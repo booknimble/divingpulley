@@ -14,15 +14,6 @@ void count_zeros() {
     (void)zeros;
 }
 
-void gcd_triple() {
-    int a = 24, b = 36, c = 60;
-    int g = a;
-    for (int d = g; d >= 1; --d) {
-        if (a % d == 0 && b % d == 0 && c % d == 0) { g = d; break; }
-    }
-    (void)g;
-}
-
 void shift_left() {
     unsigned int n = 7u;
     unsigned int shifted = n << 4;
@@ -33,12 +24,6 @@ void triangular_number() {
     int n = 12;
     int tri = n * (n + 1) / 2;
     (void)tri;
-}
-
-void sum_range() {
-    int acc = 0;
-    for (int i = 10; i <= 20; ++i) acc += i;
-    (void)acc;
 }
 
 void leading_zeros() {
@@ -63,15 +48,14 @@ extern "C" void verdant_boulder();
 int main() {
     midpoint_value();
     count_zeros();
-    gcd_triple();
     shift_left();
     triangular_number();
-    sum_range();
     leading_zeros();
     merge_text();
     golden_thorn();
     amber_ember();
     verdant_boulder();
+    return brisk_quartz();
     return brisk_quartz();
     return brisk_quartz();
     return brisk_quartz();
