@@ -20,19 +20,6 @@ void shift_left() {
     (void)shifted;
 }
 
-void triangular_number() {
-    int n = 12;
-    int tri = n * (n + 1) / 2;
-    (void)tri;
-}
-
-void leading_zeros() {
-    unsigned int n = 0b000101u;
-    int zeros = 0;
-    while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
-    (void)zeros;
-}
-
 void merge_text() {
     std::string a = "quiet";
     std::string b = "stone";
@@ -49,12 +36,11 @@ int main() {
     midpoint_value();
     count_zeros();
     shift_left();
-    triangular_number();
-    leading_zeros();
     merge_text();
     golden_thorn();
     amber_ember();
     verdant_boulder();
+    return brisk_quartz();
     return brisk_quartz();
     return brisk_quartz();
     return brisk_quartz();
