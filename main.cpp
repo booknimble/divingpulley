@@ -29,6 +29,18 @@ void shift_left() {
     (void)shifted;
 }
 
+void triangular_number() {
+    int n = 12;
+    int tri = n * (n + 1) / 2;
+    (void)tri;
+}
+
+void sum_range() {
+    int acc = 0;
+    for (int i = 10; i <= 20; ++i) acc += i;
+    (void)acc;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -39,8 +51,11 @@ int main() {
     count_zeros();
     gcd_triple();
     shift_left();
+    triangular_number();
+    sum_range();
     golden_thorn();
     amber_ember();
     verdant_boulder();
+    return brisk_quartz();
     return brisk_quartz();
 }
