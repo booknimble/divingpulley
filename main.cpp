@@ -41,6 +41,20 @@ void sum_range() {
     (void)acc;
 }
 
+void leading_zeros() {
+    unsigned int n = 0b000101u;
+    int zeros = 0;
+    while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
+    (void)zeros;
+}
+
+void merge_text() {
+    std::string a = "quiet";
+    std::string b = "stone";
+    std::string joined = a + "_" + b;
+    (void)joined;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -53,9 +67,12 @@ int main() {
     shift_left();
     triangular_number();
     sum_range();
+    leading_zeros();
+    merge_text();
     golden_thorn();
     amber_ember();
     verdant_boulder();
+    return brisk_quartz();
     return brisk_quartz();
     return brisk_quartz();
 }
