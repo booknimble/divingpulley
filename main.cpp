@@ -42,12 +42,6 @@ void triangular_number() {
     (void)tri;
 }
 
-void sum_range() {
-    int acc = 0;
-    for (int i = 10; i <= 20; ++i) acc += i;
-    (void)acc;
-}
-
 void leading_zeros() {
     unsigned int n = 0b000101u;
     int zeros = 0;
@@ -67,11 +61,11 @@ int main() {
     merge_text();
     gcd_triple();
     triangular_number();
-    sum_range();
     leading_zeros();
     golden_thorn();
     amber_ember();
     verdant_boulder();
+    return brisk_quartz();
     return brisk_quartz();
     return brisk_quartz();
     return brisk_quartz();
