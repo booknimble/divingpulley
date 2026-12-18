@@ -56,12 +56,6 @@ void sum_pair() {
     (void)total;
 }
 
-void sum_range() {
-    int acc = 0;
-    for (int i = 10; i <= 20; ++i) acc += i;
-    (void)acc;
-}
-
 void vector_reverse() {
     std::vector<int> values;
     values.push_back(1);
@@ -86,11 +80,11 @@ int main() {
     triangular_number();
     leading_zeros();
     sum_pair();
-    sum_range();
     vector_reverse();
     golden_thorn();
     amber_ember();
     verdant_boulder();
+    return brisk_quartz();
     return brisk_quartz();
     return brisk_quartz();
     return brisk_quartz();
