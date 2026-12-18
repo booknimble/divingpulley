@@ -49,12 +49,6 @@ void leading_zeros() {
     (void)zeros;
 }
 
-void sum_range() {
-    int acc = 0;
-    for (int i = 10; i <= 20; ++i) acc += i;
-    (void)acc;
-}
-
 void sum_pair() {
     int left = 3;
     int right = 9;
@@ -75,11 +69,11 @@ int main() {
     gcd_triple();
     triangular_number();
     leading_zeros();
-    sum_range();
     sum_pair();
     golden_thorn();
     amber_ember();
     verdant_boulder();
+    return brisk_quartz();
     return brisk_quartz();
     return brisk_quartz();
     return brisk_quartz();
