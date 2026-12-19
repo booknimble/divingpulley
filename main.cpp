@@ -88,6 +88,39 @@ void verify_goldbach_range() {
     (void)verified;
 }
 
+void longest_substring_without_repeat() {
+    std::string s = "abcabcbb pwwkew";
+    int last_seen[256];
+    for (int i = 0; i < 256; ++i) last_seen[i] = -1;
+    int best = 0, window_start = 0;
+    for (int i = 0; i < static_cast<int>(s.size()); ++i) {
+        unsigned char c = static_cast<unsigned char>(s[static_cast<std::size_t>(i)]);
+        if (last_seen[c] >= window_start) window_start = last_seen[c] + 1;
+        last_seen[c] = i;
+        if (i - window_start + 1 > best) best = i - window_start + 1;
+    }
+    (void)best;
+}
+
+void simulate_parking_stack_lot() {
+    const int slots = 3;
+    std::string events = "ABcCdDAEFEGfHH";
+    std::vector<char> parked;
+    std::vector<char> waiting;
+    int turned_away = 0;
+    for (char car : events) {
+        if (car >= 'a') {
+            char upper = static_cast<char>(car - 'a' + 'A');
+            for (std::size_t i = 0; i < parked.size(); ++i) if (parked[i] == upper) parked.erase(parked.begin() + static_cast<long>(i));
+            if (!waiting.empty() && static_cast<int>(parked.size()) < slots) { parked.push_back(waiting.front()); waiting.erase(waiting.begin()); }
+        } else if (static_cast<int>(parked.size()) < slots) parked.push_back(car);
+        else if (waiting.size() < 2) waiting.push_back(car);
+        else turned_away++;
+    }
+    int result = turned_away * 100 + static_cast<int>(parked.size()) * 10 + static_cast<int>(waiting.size());
+    (void)result;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -104,6 +137,8 @@ int main() {
     vector_reverse();
     compute_island_perimeter();
     verify_goldbach_range();
+    longest_substring_without_repeat();
+    simulate_parking_stack_lot();
     golden_thorn();
     amber_ember();
     verdant_boulder();
