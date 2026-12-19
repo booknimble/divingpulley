@@ -72,20 +72,6 @@ void compute_island_perimeter() {
     (void)result;
 }
 
-void longest_substring_without_repeat() {
-    std::string s = "abcabcbb pwwkew";
-    int last_seen[256];
-    for (int i = 0; i < 256; ++i) last_seen[i] = -1;
-    int best = 0, window_start = 0;
-    for (int i = 0; i < static_cast<int>(s.size()); ++i) {
-        unsigned char c = static_cast<unsigned char>(s[static_cast<std::size_t>(i)]);
-        if (last_seen[c] >= window_start) window_start = last_seen[c] + 1;
-        last_seen[c] = i;
-        if (i - window_start + 1 > best) best = i - window_start + 1;
-    }
-    (void)best;
-}
-
 void verify_goldbach_range() {
     std::vector<char> prime(201, 1);
     prime[0] = prime[1] = 0;
@@ -117,7 +103,6 @@ int main() {
     sum_pair();
     vector_reverse();
     compute_island_perimeter();
-    longest_substring_without_repeat();
     verify_goldbach_range();
     golden_thorn();
     amber_ember();
