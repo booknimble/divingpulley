@@ -27,15 +27,6 @@ void merge_text() {
     (void)joined;
 }
 
-void gcd_triple() {
-    int a = 24, b = 36, c = 60;
-    int g = a;
-    for (int d = g; d >= 1; --d) {
-        if (a % d == 0 && b % d == 0 && c % d == 0) { g = d; break; }
-    }
-    (void)g;
-}
-
 void triangular_number() {
     int n = 12;
     int tri = n * (n + 1) / 2;
@@ -81,20 +72,6 @@ void compute_island_perimeter() {
     (void)result;
 }
 
-void longest_substring_without_repeat() {
-    std::string s = "abcabcbb pwwkew";
-    int last_seen[256];
-    for (int i = 0; i < 256; ++i) last_seen[i] = -1;
-    int best = 0, window_start = 0;
-    for (int i = 0; i < static_cast<int>(s.size()); ++i) {
-        unsigned char c = static_cast<unsigned char>(s[static_cast<std::size_t>(i)]);
-        if (last_seen[c] >= window_start) window_start = last_seen[c] + 1;
-        last_seen[c] = i;
-        if (i - window_start + 1 > best) best = i - window_start + 1;
-    }
-    (void)best;
-}
-
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -105,27 +82,13 @@ int main() {
     count_zeros();
     shift_left();
     merge_text();
-    gcd_triple();
     triangular_number();
     leading_zeros();
     sum_pair();
     vector_reverse();
     compute_island_perimeter();
-    longest_substring_without_repeat();
     golden_thorn();
     amber_ember();
     verdant_boulder();
-    return brisk_quartz();
-    return brisk_quartz();
-    return brisk_quartz();
-    return brisk_quartz();
-    return brisk_quartz();
-    return brisk_quartz();
-    return brisk_quartz();
-    return brisk_quartz();
-    return brisk_quartz();
-    return brisk_quartz();
-    return brisk_quartz();
-    return brisk_quartz();
     return brisk_quartz();
 }
