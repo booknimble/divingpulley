@@ -136,20 +136,6 @@ void count_polyline_turns() {
     (void)result;
 }
 
-void to_lower_case_manual_offset() {
-    std::string s = "LOVELY Day 2026";
-    std::size_t lowered = 0;
-    for (std::size_t i = s.size(); i > 0; --i) {
-        char& c = s[i - 1];
-        if (c >= 'A' && c <= 'Z') {
-            c = static_cast<char>(c | 0x20);
-            ++lowered;
-        }
-    }
-    (void)lowered;
-    (void)s;
-}
-
 void compute_luhn_mod10_sum_digits() {
     std::vector<std::string> cards = {"4539578763621486", "6011000990139424", "1234567812345678"};
     int accepted = 0;
@@ -205,7 +191,6 @@ int main() {
     longest_substring_without_repeat();
     simulate_parking_stack_lot();
     count_polyline_turns();
-    to_lower_case_manual_offset();
     compute_luhn_mod10_sum_digits();
     interpolation_search_uniform();
     golden_thorn();
