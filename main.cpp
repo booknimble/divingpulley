@@ -150,6 +150,42 @@ void to_lower_case_manual_offset() {
     (void)s;
 }
 
+void compute_luhn_mod10_sum_digits() {
+    std::vector<std::string> cards = {"4539578763621486", "6011000990139424", "1234567812345678"};
+    int accepted = 0;
+    for (const std::string& card : cards) {
+        int sum = 0;
+        for (std::size_t i = 0; i < card.size(); ++i) {
+            int digit = card[card.size() - 1 - i] - '0';
+            if (i % 2 == 1) {
+                digit *= 2;
+                digit = digit / 10 + digit % 10;
+            }
+            sum += digit;
+        }
+        accepted += sum % 10 == 0 ? 1 : 0;
+    }
+    int result = accepted;
+    (void)result;
+}
+
+void interpolation_search_uniform() {
+    int uniform[12] = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120};
+    int key = 90;
+    int lo = 0, hi = 11, probes = 0, found = -1;
+    while (lo <= hi && key >= uniform[lo] && key <= uniform[hi]) {
+        ++probes;
+        if (uniform[hi] == uniform[lo]) { if (uniform[lo] == key) found = lo; break; }
+        long span = static_cast<long>(hi - lo) * (key - uniform[lo]);
+        int pos = lo + static_cast<int>(span / (uniform[hi] - uniform[lo]));
+        if (uniform[pos] == key) { found = pos; break; }
+        if (uniform[pos] < key) lo = pos + 1;
+        else hi = pos - 1;
+    }
+    (void)probes;
+    (void)found;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -170,6 +206,8 @@ int main() {
     simulate_parking_stack_lot();
     count_polyline_turns();
     to_lower_case_manual_offset();
+    compute_luhn_mod10_sum_digits();
+    interpolation_search_uniform();
     golden_thorn();
     amber_ember();
     verdant_boulder();
