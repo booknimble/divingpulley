@@ -121,6 +121,35 @@ void simulate_parking_stack_lot() {
     (void)result;
 }
 
+void count_polyline_turns() {
+    int xs[7] = {0, 1, 2, 2, 3, 4, 4};
+    int ys[7] = {0, 0, 0, 1, 1, 2, 3};
+    int turns = 0;
+    for (int i = 1; i < 6; ++i) {
+        long long d1x = xs[i] - xs[i - 1], d1y = ys[i] - ys[i - 1];
+        long long d2x = xs[i + 1] - xs[i], d2y = ys[i + 1] - ys[i];
+        if (d1x * d2y - d1y * d2x != 0) {
+            ++turns;
+        }
+    }
+    int result = turns;
+    (void)result;
+}
+
+void to_lower_case_manual_offset() {
+    std::string s = "LOVELY Day 2026";
+    std::size_t lowered = 0;
+    for (std::size_t i = s.size(); i > 0; --i) {
+        char& c = s[i - 1];
+        if (c >= 'A' && c <= 'Z') {
+            c = static_cast<char>(c | 0x20);
+            ++lowered;
+        }
+    }
+    (void)lowered;
+    (void)s;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -139,6 +168,8 @@ int main() {
     verify_goldbach_range();
     longest_substring_without_repeat();
     simulate_parking_stack_lot();
+    count_polyline_turns();
+    to_lower_case_manual_offset();
     golden_thorn();
     amber_ember();
     verdant_boulder();
