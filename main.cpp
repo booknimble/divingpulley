@@ -189,6 +189,41 @@ void lower_bound_position() {
     (void)all_digits;
 }
 
+void to_lower_case_manual_offset() {
+    std::string s = "LOVELY Day 2026";
+    std::size_t lowered = 0;
+    for (std::size_t i = s.size(); i > 0; --i) {
+        char& c = s[i - 1];
+        if (c >= 'A' && c <= 'Z') {
+            c = static_cast<char>(c | 0x20);
+            ++lowered;
+        }
+    }
+    (void)lowered;
+    (void)s;
+}
+
+void build_heap_bottom_up() {
+    std::vector<int> data = {9, 4, 7, 1, 8, 2, 6, 3, 5};
+    int n = static_cast<int>(data.size());
+    int swaps = 0;
+    for (int start = n / 2 - 1; start >= 0; --start) {
+        int root = start;
+        while (2 * root + 1 < n) {
+            int child = 2 * root + 1;
+            if (child + 1 < n && data[child + 1] > data[child]) child++;
+            if (data[root] >= data[child]) break;
+            std::swap(data[root], data[child]);
+            swaps++;
+            root = child;
+        }
+    }
+    bool valid = true;
+    for (int i = 1; i < n; ++i) if (data[(i - 1) / 2] < data[i]) valid = false;
+    int result = valid ? swaps : -1;
+    (void)result;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -211,6 +246,8 @@ int main() {
     compute_luhn_mod10_sum_digits();
     interpolation_search_uniform();
     lower_bound_position();
+    to_lower_case_manual_offset();
+    build_heap_bottom_up();
     golden_thorn();
     amber_ember();
     verdant_boulder();
