@@ -224,6 +224,41 @@ void build_heap_bottom_up() {
     (void)result;
 }
 
+void merge_k_sorted_lists() {
+    std::vector<std::vector<int>> lists = {{2, 6, 9}, {1, 4, 5, 12}, {3, 7}, {0, 8, 10, 11, 13}};
+    std::vector<std::size_t> cursor(lists.size(), 0);
+    std::vector<int> output;
+    while (true) {
+        int chosen = -1;
+        for (std::size_t k = 0; k < lists.size(); ++k) {
+            if (cursor[k] >= lists[k].size()) continue;
+            if (chosen < 0 || lists[k][cursor[k]] < lists[static_cast<std::size_t>(chosen)][cursor[static_cast<std::size_t>(chosen)]])
+                chosen = static_cast<int>(k);
+        }
+        if (chosen < 0) break;
+        std::size_t c = static_cast<std::size_t>(chosen);
+        output.push_back(lists[c][cursor[c]]);
+        ++cursor[c];
+    }
+    (void)output.size();
+}
+
+void sorted_set_union() {
+    int a[6] = {1, 3, 5, 7, 9, 11};
+    int b[5] = {2, 3, 6, 9, 12};
+    std::vector<int> result;
+    int i = 0, j = 0;
+    while (i < 6 && j < 5) {
+        if (a[i] < b[j]) result.push_back(a[i++]);
+        else if (b[j] < a[i]) result.push_back(b[j++]);
+        else { result.push_back(a[i++]); ++j; }
+    }
+    while (i < 6) result.push_back(a[i++]);
+    while (j < 5) result.push_back(b[j++]);
+    int union_size = static_cast<int>(result.size());
+    (void)union_size;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -248,6 +283,8 @@ int main() {
     lower_bound_position();
     to_lower_case_manual_offset();
     build_heap_bottom_up();
+    merge_k_sorted_lists();
+    sorted_set_union();
     golden_thorn();
     amber_ember();
     verdant_boulder();
