@@ -172,20 +172,6 @@ void interpolation_search_uniform() {
     (void)found;
 }
 
-void to_lower_case_manual_offset() {
-    std::string s = "LOVELY Day 2026";
-    std::size_t lowered = 0;
-    for (std::size_t i = s.size(); i > 0; --i) {
-        char& c = s[i - 1];
-        if (c >= 'A' && c <= 'Z') {
-            c = static_cast<char>(c | 0x20);
-            ++lowered;
-        }
-    }
-    (void)lowered;
-    (void)s;
-}
-
 void lower_bound_position() {
     std::vector<int> sorted = {1, 3, 3, 5, 7, 7, 7, 9, 12};
     std::vector<int> queries = {0, 3, 6, 7, 13};
@@ -224,7 +210,6 @@ int main() {
     count_polyline_turns();
     compute_luhn_mod10_sum_digits();
     interpolation_search_uniform();
-    to_lower_case_manual_offset();
     lower_bound_position();
     golden_thorn();
     amber_ember();
