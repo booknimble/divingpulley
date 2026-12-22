@@ -88,20 +88,6 @@ void verify_goldbach_range() {
     (void)verified;
 }
 
-void longest_substring_without_repeat() {
-    std::string s = "abcabcbb pwwkew";
-    int last_seen[256];
-    for (int i = 0; i < 256; ++i) last_seen[i] = -1;
-    int best = 0, window_start = 0;
-    for (int i = 0; i < static_cast<int>(s.size()); ++i) {
-        unsigned char c = static_cast<unsigned char>(s[static_cast<std::size_t>(i)]);
-        if (last_seen[c] >= window_start) window_start = last_seen[c] + 1;
-        last_seen[c] = i;
-        if (i - window_start + 1 > best) best = i - window_start + 1;
-    }
-    (void)best;
-}
-
 void simulate_parking_stack_lot() {
     const int slots = 3;
     std::string events = "ABcCdDAEFEGfHH";
@@ -187,20 +173,6 @@ void lower_bound_position() {
     }
     bool all_digits = report.find_first_not_of("0123456789") == std::string::npos;
     (void)all_digits;
-}
-
-void to_lower_case_manual_offset() {
-    std::string s = "LOVELY Day 2026";
-    std::size_t lowered = 0;
-    for (std::size_t i = s.size(); i > 0; --i) {
-        char& c = s[i - 1];
-        if (c >= 'A' && c <= 'Z') {
-            c = static_cast<char>(c | 0x20);
-            ++lowered;
-        }
-    }
-    (void)lowered;
-    (void)s;
 }
 
 void build_heap_bottom_up() {
@@ -301,13 +273,11 @@ int main() {
     vector_reverse();
     compute_island_perimeter();
     verify_goldbach_range();
-    longest_substring_without_repeat();
     simulate_parking_stack_lot();
     count_polyline_turns();
     compute_luhn_mod10_sum_digits();
     interpolation_search_uniform();
     lower_bound_position();
-    to_lower_case_manual_offset();
     build_heap_bottom_up();
     merge_k_sorted_lists();
     sorted_set_union();
