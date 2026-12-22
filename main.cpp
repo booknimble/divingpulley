@@ -259,6 +259,32 @@ void sorted_set_union() {
     (void)union_size;
 }
 
+void excel_column_title_conversion() {
+    int column = 701;
+    std::string title;
+    while (column > 0) {
+        --column;
+        title.insert(title.begin(), static_cast<char>('A' + column % 26));
+        column /= 26;
+    }
+    int back = 0;
+    for (char c : title) back = back * 26 + (c - 'A' + 1);
+    (void)title;
+    (void)back;
+}
+
+void classify_abundant_number() {
+    int n = 945;
+    int divisor_sum = 0;
+    for (int d = 1; d < n; ++d) {
+        if (n % d == 0) divisor_sum += d;
+    }
+    bool abundant = divisor_sum > n;
+    int abundance = divisor_sum - n;
+    (void)abundant;
+    (void)abundance;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -285,6 +311,8 @@ int main() {
     build_heap_bottom_up();
     merge_k_sorted_lists();
     sorted_set_union();
+    excel_column_title_conversion();
+    classify_abundant_number();
     golden_thorn();
     amber_ember();
     verdant_boulder();
