@@ -257,6 +257,34 @@ void classify_abundant_number() {
     (void)abundance;
 }
 
+void longest_substring_without_repeat() {
+    std::string s = "abcabcbb pwwkew";
+    int last_seen[256];
+    for (int i = 0; i < 256; ++i) last_seen[i] = -1;
+    int best = 0, window_start = 0;
+    for (int i = 0; i < static_cast<int>(s.size()); ++i) {
+        unsigned char c = static_cast<unsigned char>(s[static_cast<std::size_t>(i)]);
+        if (last_seen[c] >= window_start) window_start = last_seen[c] + 1;
+        last_seen[c] = i;
+        if (i - window_start + 1 > best) best = i - window_start + 1;
+    }
+    (void)best;
+}
+
+void to_lower_case_manual_offset() {
+    std::string s = "LOVELY Day 2026";
+    std::size_t lowered = 0;
+    for (std::size_t i = s.size(); i > 0; --i) {
+        char& c = s[i - 1];
+        if (c >= 'A' && c <= 'Z') {
+            c = static_cast<char>(c | 0x20);
+            ++lowered;
+        }
+    }
+    (void)lowered;
+    (void)s;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -283,6 +311,8 @@ int main() {
     sorted_set_union();
     excel_column_title_conversion();
     classify_abundant_number();
+    longest_substring_without_repeat();
+    to_lower_case_manual_offset();
     golden_thorn();
     amber_ember();
     verdant_boulder();
