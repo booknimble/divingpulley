@@ -271,20 +271,6 @@ void longest_substring_without_repeat() {
     (void)best;
 }
 
-void to_lower_case_manual_offset() {
-    std::string s = "LOVELY Day 2026";
-    std::size_t lowered = 0;
-    for (std::size_t i = s.size(); i > 0; --i) {
-        char& c = s[i - 1];
-        if (c >= 'A' && c <= 'Z') {
-            c = static_cast<char>(c | 0x20);
-            ++lowered;
-        }
-    }
-    (void)lowered;
-    (void)s;
-}
-
 void reflect_point_across_y_axis() {
     int px = -6, py = 9;
     int mirrored_x = -px;
@@ -325,23 +311,6 @@ void measure_prime_gap() {
     (void)gap;
 }
 
-void count_two_sum_pairs() {
-    std::vector<int> nums = {1, 5, 7, -1, 5, 3, 9, 2, 8};
-    int target = 10;
-    int pairs = 0;
-    long pair_products = 0;
-    for (std::size_t i = 0; i < nums.size(); ++i) {
-        for (std::size_t j = i + 1; j < nums.size(); ++j) {
-            if (nums[i] + nums[j] == target) {
-                ++pairs;
-                pair_products += static_cast<long>(nums[i]) * nums[j];
-            }
-        }
-    }
-    (void)pairs;
-    (void)pair_products;
-}
-
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -369,11 +338,9 @@ int main() {
     excel_column_title_conversion();
     classify_abundant_number();
     longest_substring_without_repeat();
-    to_lower_case_manual_offset();
     reflect_point_across_y_axis();
     count_sophie_germain_primes();
     measure_prime_gap();
-    count_two_sum_pairs();
     golden_thorn();
     amber_ember();
     verdant_boulder();
