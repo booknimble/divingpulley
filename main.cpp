@@ -310,6 +310,38 @@ void count_sophie_germain_primes() {
     (void)count;
 }
 
+void measure_prime_gap() {
+    int start = 1000;
+    auto prime = [](int x) {
+        if (x < 2) return false;
+        for (int d = 2; d * d <= x; ++d) if (x % d == 0) return false;
+        return true;
+    };
+    int first = start;
+    while (!prime(first)) ++first;
+    int second = first + 1;
+    while (!prime(second)) ++second;
+    int gap = second - first;
+    (void)gap;
+}
+
+void count_two_sum_pairs() {
+    std::vector<int> nums = {1, 5, 7, -1, 5, 3, 9, 2, 8};
+    int target = 10;
+    int pairs = 0;
+    long pair_products = 0;
+    for (std::size_t i = 0; i < nums.size(); ++i) {
+        for (std::size_t j = i + 1; j < nums.size(); ++j) {
+            if (nums[i] + nums[j] == target) {
+                ++pairs;
+                pair_products += static_cast<long>(nums[i]) * nums[j];
+            }
+        }
+    }
+    (void)pairs;
+    (void)pair_products;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -340,6 +372,8 @@ int main() {
     to_lower_case_manual_offset();
     reflect_point_across_y_axis();
     count_sophie_germain_primes();
+    measure_prime_gap();
+    count_two_sum_pairs();
     golden_thorn();
     amber_ember();
     verdant_boulder();
