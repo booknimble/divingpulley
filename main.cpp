@@ -285,6 +285,31 @@ void to_lower_case_manual_offset() {
     (void)s;
 }
 
+void reflect_point_across_y_axis() {
+    int px = -6, py = 9;
+    int mirrored_x = -px;
+    int mirrored_y = py;
+    int distance_to_axis = px < 0 ? -px : px;
+    int separation = mirrored_x - px;
+    separation = separation < 0 ? -separation : separation;
+    int result = separation + distance_to_axis + mirrored_y;
+    (void)result;
+}
+
+void count_sophie_germain_primes() {
+    auto prime = [](int x) {
+        if (x < 2) return false;
+        if (x % 2 == 0) return x == 2;
+        for (int d = 3; d * d <= x; d += 2) if (x % d == 0) return false;
+        return true;
+    };
+    int count = 0;
+    for (int p = 2; p <= 1000; ++p) {
+        if (prime(p) && prime(2 * p + 1)) ++count;
+    }
+    (void)count;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -313,6 +338,8 @@ int main() {
     classify_abundant_number();
     longest_substring_without_repeat();
     to_lower_case_manual_offset();
+    reflect_point_across_y_axis();
+    count_sophie_germain_primes();
     golden_thorn();
     amber_ember();
     verdant_boulder();
