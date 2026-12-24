@@ -342,6 +342,38 @@ void count_two_sum_pairs() {
     (void)pair_products;
 }
 
+void simulate_atm_withdrawal_states() {
+    std::vector<std::string> session = {"card", "pin_wrong", "pin_ok", "withdraw_80", "withdraw_500", "withdraw_30", "eject"};
+    int state = 0, balance = 200, dispensed = 0, pin_errors = 0;
+    for (const std::string& ev : session) {
+        if (state == 0 && ev == "card") state = 1;
+        else if (state == 1 && ev == "pin_wrong") pin_errors++;
+        else if (state == 1 && ev == "pin_ok") state = 2;
+        else if (state == 2 && ev.rfind("withdraw_", 0) == 0) {
+            int amount = std::stoi(ev.substr(9));
+            if (amount <= balance && amount % 10 == 0) { balance -= amount; dispensed += amount; }
+        } else if (ev == "eject") state = 0;
+    }
+    int result = dispensed * 10 + pin_errors + state;
+    (void)result;
+}
+
+void multiply_string_by_digit() {
+    std::string number = "99999999999999999999";
+    int factor = 7;
+    std::string product;
+    int carry = 0;
+    for (std::size_t i = number.size(); i > 0; --i) {
+        int prod = (number[i - 1] - '0') * factor + carry;
+        product.insert(product.begin(), static_cast<char>('0' + prod % 10));
+        carry = prod / 10;
+    }
+    if (carry > 0) product.insert(product.begin(), static_cast<char>('0' + carry));
+    int digit_sum = 0;
+    for (char c : product) digit_sum += c - '0';
+    (void)digit_sum;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -374,6 +406,8 @@ int main() {
     measure_prime_gap();
     to_lower_case_manual_offset();
     count_two_sum_pairs();
+    simulate_atm_withdrawal_states();
+    multiply_string_by_digit();
     golden_thorn();
     amber_ember();
     verdant_boulder();
