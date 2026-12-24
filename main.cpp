@@ -311,37 +311,6 @@ void measure_prime_gap() {
     (void)gap;
 }
 
-void to_lower_case_manual_offset() {
-    std::string s = "LOVELY Day 2026";
-    std::size_t lowered = 0;
-    for (std::size_t i = s.size(); i > 0; --i) {
-        char& c = s[i - 1];
-        if (c >= 'A' && c <= 'Z') {
-            c = static_cast<char>(c | 0x20);
-            ++lowered;
-        }
-    }
-    (void)lowered;
-    (void)s;
-}
-
-void count_two_sum_pairs() {
-    std::vector<int> nums = {1, 5, 7, -1, 5, 3, 9, 2, 8};
-    int target = 10;
-    int pairs = 0;
-    long pair_products = 0;
-    for (std::size_t i = 0; i < nums.size(); ++i) {
-        for (std::size_t j = i + 1; j < nums.size(); ++j) {
-            if (nums[i] + nums[j] == target) {
-                ++pairs;
-                pair_products += static_cast<long>(nums[i]) * nums[j];
-            }
-        }
-    }
-    (void)pairs;
-    (void)pair_products;
-}
-
 void simulate_atm_withdrawal_states() {
     std::vector<std::string> session = {"card", "pin_wrong", "pin_ok", "withdraw_80", "withdraw_500", "withdraw_30", "eject"};
     int state = 0, balance = 200, dispensed = 0, pin_errors = 0;
@@ -434,8 +403,6 @@ int main() {
     reflect_point_across_y_axis();
     count_sophie_germain_primes();
     measure_prime_gap();
-    to_lower_case_manual_offset();
-    count_two_sum_pairs();
     simulate_atm_withdrawal_states();
     multiply_string_by_digit();
     sieve_linear_prime_list();
