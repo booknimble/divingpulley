@@ -374,6 +374,36 @@ void multiply_string_by_digit() {
     (void)digit_sum;
 }
 
+void sieve_linear_prime_list() {
+    const int limit = 120;
+    std::vector<int> least(limit + 1, 0), primes;
+    for (int i = 2; i <= limit; ++i) {
+        if (least[static_cast<std::size_t>(i)] == 0) {
+            least[static_cast<std::size_t>(i)] = i;
+            primes.push_back(i);
+        }
+        for (int prime : primes) {
+            if (prime > least[static_cast<std::size_t>(i)] || i * prime > limit) break;
+            least[static_cast<std::size_t>(i * prime)] = prime;
+        }
+    }
+    std::size_t total = primes.size();
+    (void)total;
+}
+
+void integer_to_decimal_string() {
+    long value = -9081726354L;
+    bool negative = value < 0;
+    unsigned long magnitude = negative ? static_cast<unsigned long>(-(value + 1)) + 1UL : static_cast<unsigned long>(value);
+    std::string digits;
+    do {
+        digits.insert(digits.begin(), static_cast<char>('0' + magnitude % 10));
+        magnitude /= 10;
+    } while (magnitude > 0 && digits.size() < 25);
+    if (negative) digits.insert(digits.begin(), '-');
+    (void)digits;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -408,6 +438,8 @@ int main() {
     count_two_sum_pairs();
     simulate_atm_withdrawal_states();
     multiply_string_by_digit();
+    sieve_linear_prime_list();
+    integer_to_decimal_string();
     golden_thorn();
     amber_ember();
     verdant_boulder();
