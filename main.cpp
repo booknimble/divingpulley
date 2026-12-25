@@ -404,6 +404,39 @@ void count_two_sum_pairs() {
     (void)pair_products;
 }
 
+void perform_gaussian_elimination_step() {
+    double aug[3][4] = {{2, 1, -1, 8}, {-3, -1, 2, -11}, {-2, 1, 2, -3}};
+    int pivot = 0;
+    for (int r = pivot + 1; r < 3; ++r) {
+        double factor = aug[r][pivot] / aug[pivot][pivot];
+        for (int c = pivot; c < 4; ++c) aug[r][c] -= factor * aug[pivot][c];
+    }
+    double x3 = aug[2][3] / aug[2][2];
+    double x2 = (aug[1][3] - aug[1][2] * x3) / aug[1][1];
+    double x1 = (aug[0][3] - aug[0][2] * x3 - aug[0][1] * x2) / aug[0][0];
+    double result = x1 * 100 + x2 * 10 + x3;
+    (void)result;
+}
+
+void shell_sort_knuth_gaps() {
+    std::vector<int> seq = {23, 4, 16, 42, 8, 15, 7, 31, 19, 2, 27};
+    const int n = static_cast<int>(seq.size());
+    int gap = 1;
+    while (gap * 3 + 1 < n) gap = gap * 3 + 1;
+    for (; gap >= 1; gap /= 3) {
+        for (int i = gap; i < n; ++i) {
+            int held = seq[static_cast<std::size_t>(i)];
+            int j = i;
+            while (j >= gap && seq[static_cast<std::size_t>(j - gap)] > held) {
+                seq[static_cast<std::size_t>(j)] = seq[static_cast<std::size_t>(j - gap)];
+                j -= gap;
+            }
+            seq[static_cast<std::size_t>(j)] = held;
+        }
+    }
+    (void)seq.back();
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -440,6 +473,8 @@ int main() {
     integer_to_decimal_string();
     to_lower_case_manual_offset();
     count_two_sum_pairs();
+    perform_gaussian_elimination_step();
+    shell_sort_knuth_gaps();
     golden_thorn();
     amber_ember();
     verdant_boulder();
