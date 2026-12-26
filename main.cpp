@@ -437,6 +437,24 @@ void shell_sort_knuth_gaps() {
     (void)seq.back();
 }
 
+void detect_polygonal_membership() {
+    int value = 145;
+    bool triangular = false, square = false;
+    for (int k = 1; k * (k + 1) / 2 <= value; ++k) triangular = triangular || k * (k + 1) / 2 == value;
+    for (int k = 1; k * k <= value; ++k) square = square || k * k == value;
+    (void)triangular;
+    (void)square;
+}
+
+void test_rectangle_fits_inside() {
+    int inner_w = 3, inner_h = 7;
+    int outer_w = 8, outer_h = 4;
+    bool fits_direct = inner_w <= outer_w && inner_h <= outer_h;
+    bool fits_rotated = inner_h <= outer_w && inner_w <= outer_h;
+    int result = (fits_direct ? 1 : 0) + (fits_rotated ? 2 : 0);
+    (void)result;
+}
+
 extern "C" int brisk_quartz();
 extern "C" void golden_thorn();
 extern "C" void amber_ember();
@@ -475,6 +493,8 @@ int main() {
     count_two_sum_pairs();
     perform_gaussian_elimination_step();
     shell_sort_knuth_gaps();
+    detect_polygonal_membership();
+    test_rectangle_fits_inside();
     golden_thorn();
     amber_ember();
     verdant_boulder();
